@@ -1,0 +1,3 @@
+newmtl helper_duck
+Kd 1 1 1
+map_Kd helper_duck.png

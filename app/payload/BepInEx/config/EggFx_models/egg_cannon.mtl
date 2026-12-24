@@ -1,0 +1,3 @@
+newmtl egg_cannon
+Kd 1 1 1
+map_Kd egg_cannon.png

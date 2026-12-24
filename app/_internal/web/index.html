@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>EggFx コントローラー</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header>
+  <h1>EggFx コントローラー</h1>
+  <nav>
+    <button class="tab on" data-tab="home">ホーム</button>
+    <button class="tab" data-tab="map">ギフト割り当て</button>
+    <button class="tab" data-tab="settings">演出設定</button>
+    <button class="tab" data-tab="test">テスト</button>
+  </nav>
+  <div class="lamps">
+    <span class="lamp" id="lamp-live"><i></i>TikTok</span>
+    <span class="lamp" id="lamp-fx"><i></i>EggFx</span>
+    <span class="lamp" id="lamp-slot"><i></i>スロット</span>
+  </div>
+</header>
+
+<main>
+<section id="home" class="page on">
+  <div class="card" id="setup-card">
+    <h2>ゲームと Mod</h2>
+    <div class="row"><span id="setup-lamp" class="lamp"><i></i></span><span id="setup-msg">ゲームを探しています…</span></div>
+    <div class="row" style="margin-top:6px">
+      <small id="setup-game" style="color:var(--dim)"></small>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button id="setup-install">Modを入れる</button>
+      <button id="setup-choose">フォルダを選ぶ</button>
+      <button id="setup-rescan">もう一度さがす</button>
+      <button id="setup-remove" style="margin-left:auto">Modを外す</button>
+    </div>
+  </div>
+  <div class="card row">
+    <label>TikTok のユーザー名 <span class="at">@</span><input id="username" placeholder="例: kazuki_live" autocomplete="off"></label>
+    <button id="startstop" class="big">配信開始</button>
+  </div>
+  <div class="card row">
+    <label class="sw"><input type="checkbox" id="avatar-on"> 着せ替え（超常メリア）</label>
+    <small style="color:var(--dim)">オンにすると、プレイヤーがメリアになります。ギフトが届くとハートのポーズをします。</small>
+  </div>
+  <div class="card row">
+    <label class="sw"><input type="checkbox" id="carrot-on"> 拾う卵を人参にする</label>
+    <small style="color:var(--dim)">オンにすると、地面の拾う卵が人参の見た目になります。</small>
+  </div>
+  <div class="card" id="remote-card" hidden>
+    <h2>更新と不具合のログ</h2>
+    <div class="row" id="upd-row"><span id="upd-lamp" class="lamp"><i></i></span><span id="upd-msg"></span>
+      <button id="upd-check" style="margin-left:auto">更新を確かめる</button>
+      <button id="upd-apply" class="big" hidden>今すぐ更新して開き直す</button></div>
+    <div class="row" style="margin-top:8px">
+      <label class="sw" id="rep-auto"><input type="checkbox" id="rep-on"> 不具合のとき、ログを自動で送る</label>
+      <button id="rep-send">ログを送る</button>
+      <button id="rep-save">ログをまとめる</button>
+      <span id="rep-msg" class="msg"></span>
+    </div>
+    <small style="color:var(--dim)">うまく動かないときは「ログをまとめる」を押して、デスクトップにできたファイルを作った人に送ってください。視聴者の名前やパソコンの名前は伏せてあります。</small>
+  </div>
+  <p id="live-msg" class="msg"></p>
+  <p id="game-msg" class="msg warn"></p>
+  <div class="card">
+    <h2>届いたギフトと起きた演出</h2>
+    <ol id="log"></ol>
+  </div>
+</section>
+
+<section id="map" class="page">
+  <div class="card row">
+    <button id="pick-open" class="big">＋ ギフトを選んで追加</button>
+    <input id="gift-filter" placeholder="表の中をさがす">
+    <span id="map-saved" class="saved"></span>
+  </div>
+  <p class="hint">「ギフトを選んで追加」で、TikTok公式のギフト一覧から選んで表に足します。演出は「＋ 演出を足す」から選ぶとすぐ保存され、配信中でもその場で効きます。</p>
+  <div id="picker" class="card" hidden>
+    <div class="row">
+      <input id="pick-search" placeholder="ギフトの名前（英語・日本語）か番号でさがす">
+      <select id="pick-sort">
+        <option value="asc">ダイヤが少ない順</option>
+        <option value="desc">ダイヤが多い順</option>
+        <option value="name">名前順</option>
+      </select>
+      <select id="pick-kind">
+        <option value="all">すべてのギフト</option>
+        <option value="secret">シークレット・限定だけ</option>
+        <option value="seen">届いたことのあるギフトだけ</option>
+      </select>
+      <button id="pick-refresh">公式から最新の一覧を取得</button>
+      <span id="pick-msg" class="msg"></span>
+      <button id="pick-close" style="margin-left:auto">閉じる</button>
+    </div>
+    <div id="pick-grid" class="pick-grid"></div>
+    <div class="row" style="margin-top:8px">
+      <input id="gift-add-name" placeholder="一覧にないときは、ギフトの名前か番号を手で追加">
+      <button id="gift-add">追加</button>
+    </div>
+  </div>
+  <table id="gift-table">
+    <thead><tr><th></th><th>ギフト</th><th>ダイヤ</th><th>起こす演出</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <label class="check"><input type="checkbox" id="likes-on"> いいねをいいねメーターに送る</label>
+</section>
+
+<section id="settings" class="page">
+  <div class="card row sticky">
+    <input id="set-filter" placeholder="演出や設定をさがす">
+    <button id="set-save" class="big" disabled>保存</button>
+    <span id="set-saved" class="saved"></span>
+  </div>
+  <p class="hint">保存すると、ゲームを起動したままでもすぐ反映されます。保存の前の内容は .bak に残します。</p>
+  <div id="set-list"></div>
+</section>
+
+<section id="test" class="page">
+  <div class="card row">
+    <label>回数 <input id="test-n" type="number" min="1" max="100" value="1"></label>
+    <button id="like-100">いいね +100</button>
+    <span id="test-result" class="saved"></span>
+  </div>
+  <p class="hint">ボタンを押すと、ゲームの中で演出が起きます（ゲームのラウンド中に押してください）。</p>
+  <div id="test-buttons" class="grid"></div>
+</section>
+</main>
+<script src="/web/app.js"></script>
+</body>
+</html>

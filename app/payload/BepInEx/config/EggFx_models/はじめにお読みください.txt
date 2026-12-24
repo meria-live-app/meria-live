@@ -1,0 +1,13 @@
+ここに OBJ 形式の模型を置くと、演出の見た目に使われます（.mtl と色の画像 .png も同じフォルダに）。
+置いていない模型は、EggFx が自分で作った形になります。
+work\tools\meshy\meshy_make.py を使うと、Meshy AI で全部作ってここに置けます。
+
+ファイル名と使われる演出:
+  harisen.obj … ハリセン（持ち手が下、紙の扇が上に立った形）
+  hammer.obj … ハンマー救済のハンマー（持ち手が下、頭が上）
+  egg_cannon.obj … エッグ大砲（砲口が前 +Z を向く）
+  helper_duck.obj … お助けアヒル（前 +Z を向く）
+  parachute.obj … 卵のパラシュートの傘（ハート形、ひもの先が下）
+  rolling_egg.obj … 追跡ジャイアントエッグ
+  giant_egg.obj … 巨大卵バーストの巨大卵
+  meteor_rock.obj … メテオ救済の岩の隕石
