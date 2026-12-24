@@ -359,8 +359,9 @@ function ovUrl() {
   if ($("#ov-bg").value) q.set("bg", $("#ov-bg").value);
   if ($("#ov-theme").value) q.set("theme", $("#ov-theme").value);
   if (!$("#ov-dia").checked) q.set("dia", "0");
-  const s = q.toString();
-  return `${location.origin}/overlay${s ? "?" + s : ""}`;
+  // TikTok LIVE Studio は「.英字」で終わる名前がないURLをはじくので、目印を付ける（表には影響なし）
+  q.set("for", "eggfx.live");
+  return `${location.origin}/overlay?${q.toString()}`;
 }
 function ovShow() { $("#ov-url").value = ovUrl(); }
 ["#ov-rows", "#ov-w", "#ov-bg", "#ov-theme", "#ov-dia"].forEach(id => $(id).addEventListener("change", ovShow));
