@@ -49,6 +49,23 @@
     <label class="sw"><input type="checkbox" id="carrot-on"> 拾う卵を人参にする</label>
     <small style="color:var(--dim)">オンにすると、地面の拾う卵が人参の見た目になります。</small>
   </div>
+  <div class="card" id="ov-card">
+    <h2>ギフト表（配信画面に重ねる）</h2>
+    <div class="row">
+      <input id="ov-url" readonly style="flex:1;min-width:240px">
+      <button id="ov-copy">URLをコピー</button>
+      <button id="ov-open">開く</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <label>段の数 <select id="ov-rows"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+      <label>大きさ <select id="ov-w"><option value="120">小</option><option value="160" selected>中</option><option value="220">大</option></select></label>
+      <label>背景 <select id="ov-bg"><option value="">すける</option><option value="green">緑（クロマキー）</option><option value="black">黒</option></select></label>
+      <label>色 <select id="ov-theme"><option value="">ピンク</option><option value="blue">青</option></select></label>
+      <label class="sw"><input type="checkbox" id="ov-dia" checked> ダイヤ数を出す</label>
+      <span id="ov-msg" class="msg"></span>
+    </div>
+    <small style="color:var(--dim)">ギフトの割り当てから自動で作られ、割り当てを変えると表も変わります。配信ソフトに「ブラウザ（URL）」として、このURLを足してください（幅1080・高さ400くらい）。ブラウザのソースがないときは「開く」で出た窓を、背景「緑」にしてウィンドウキャプチャで取り込んでください。絵は、データの <code>overlay</code> フォルダに「演出の名前.png」（例：Giant.png）を置くと差し替えられます。</small>
+  </div>
   <div class="card" id="remote-card" hidden>
     <h2>更新と不具合のログ</h2>
     <div class="row" id="upd-row"><span id="upd-lamp" class="lamp"><i></i></span><span id="upd-msg"></span>

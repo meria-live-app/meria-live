@@ -350,3 +350,24 @@ $("#like-100").onclick = async () => { const r = await api("like", { n: 100 }); 
   setInterval(pollLog, 1000);
   setInterval(pollStatus, 2000);
 })();
+
+// ギフト表（オーバーレイ）の URL
+function ovUrl() {
+  const q = new URLSearchParams();
+  if ($("#ov-rows").value !== "4") q.set("rows", $("#ov-rows").value);
+  if ($("#ov-w").value !== "160") q.set("w", $("#ov-w").value);
+  if ($("#ov-bg").value) q.set("bg", $("#ov-bg").value);
+  if ($("#ov-theme").value) q.set("theme", $("#ov-theme").value);
+  if (!$("#ov-dia").checked) q.set("dia", "0");
+  const s = q.toString();
+  return `${location.origin}/overlay${s ? "?" + s : ""}`;
+}
+function ovShow() { $("#ov-url").value = ovUrl(); }
+["#ov-rows", "#ov-w", "#ov-bg", "#ov-theme", "#ov-dia"].forEach(id => $(id).addEventListener("change", ovShow));
+$("#ov-copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(ovUrl()); $("#ov-msg").textContent = "コピーしました"; }
+  catch (e) { $("#ov-url").select(); document.execCommand("copy"); $("#ov-msg").textContent = "コピーしました"; }
+  setTimeout(() => $("#ov-msg").textContent = "", 2500);
+};
+$("#ov-open").onclick = () => window.open(ovUrl(), "eggfx-overlay", "width=1080,height=420");
+ovShow();
