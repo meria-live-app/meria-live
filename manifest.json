@@ -1,0 +1,61 @@
+{
+ "version": "20261229-0951",
+ "files": {
+  "files/AngelSwap.dll": [
+   "46fcccedb96830c079b699465e7cd9e2f472e0e88b10b8ec9da4302ed7603159",
+   25088
+  ],
+  "files/add_angel.ps1": [
+   "f3ca314651d87a633555a8a8ee4580dde2d4f50e9cb025b2ebbca61f910e9403",
+   3645
+  ],
+  "files/add_char.ps1": [
+   "1f83b6b20105055a76bc516fb963814527b756f0506f2da4e48709b0fe7ef704",
+   7074
+  ],
+  "files/add_demon.ps1": [
+   "dfdee6aaa079ba0d2d0786b92ddbecc2142aa048ba8bc75059abcf3207b912b2",
+   5652
+  ],
+  "files/angel_mii.glb": [
+   "a775b578f922addd9637dd4c4b57b34bdb4177c68c2b6e1689868485fb1040a1",
+   4587676
+  ],
+  "files/angel_mii.mp4": [
+   "1181f4604aa05a4abfcc0a6fd20c4ea18fd82ac0465b08840c17a9f5388acd23",
+   2182051
+  ],
+  "files/demon_duo.glb": [
+   "c70de4a0231c9b1b329712ff86d62704b15661f88a1a88a8e7cbc9a9942b5c54",
+   4082436
+  ],
+  "files/duo_demon.mp4": [
+   "ac8c451c7eaeb286de2683d7049d1bfc5dbc0ae3b509deb31a76fb24c3bd4c6a",
+   4229163
+  ],
+  "files/kii.glb": [
+   "84653cbaf0ca4ae37fb54d8acc7ccaf5132d2bbfb934e5081ee5419419ee5b3a",
+   4404220
+  ],
+  "files/pacifier.glb": [
+   "1c90e7c005d8ca7009626995eebc6951aa8f6368dec908670700a572a6ffe9e6",
+   89932
+  ],
+  "files/pacifier_lod0.glb": [
+   "e1f50855c1917aadd0dc4cc809ca45057eec43abf32e2120b6d49292e0c80875",
+   7860
+  ],
+  "files/pacifier_lod1.glb": [
+   "2029727941d272be85fb9e0cd19e5a1d2c0eb35309310c453fd47994e0de72c4",
+   4532
+  ],
+  "files/pacifier_lod2.glb": [
+   "fa52a5ffd28e46ba3a2d70a0108f20f1ba59975e401b0733cb8dbfefee678ca2",
+   2704
+  ],
+  "install.ps1": [
+   "903f6571157ea70b8f6ea4e7c1ccdd2de6b57fa34d00a8f1ac71c309700d065a",
+   949
+  ]
+ }
+}
