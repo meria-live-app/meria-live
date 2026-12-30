@@ -359,9 +359,10 @@ function ovUrl() {
   if ($("#ov-bg").value) q.set("bg", $("#ov-bg").value);
   if ($("#ov-theme").value) q.set("theme", $("#ov-theme").value);
   if (!$("#ov-dia").checked) q.set("dia", "0");
-  // TikTok LIVE Studio は「.英字」で終わる名前がないURLをはじくので、目印を付ける（表には影響なし）
-  q.set("for", "eggfx.live");
-  return `${location.origin}/overlay?${q.toString()}`;
+  // TikTok LIVE Studio の「リンク」は 127.0.0.1 / localhost を受け付けないので、
+  // 127.0.0.1 を指す名前 localtest.me で出す（配信ソフトの「ブラウザ」でもそのまま使える）
+  const qs = q.toString();
+  return `http://localtest.me:${location.port || 80}/overlay${qs ? "?" + qs : ""}`;
 }
 function ovShow() { $("#ov-url").value = ovUrl(); }
 ["#ov-rows", "#ov-w", "#ov-bg", "#ov-theme", "#ov-dia"].forEach(id => $(id).addEventListener("change", ovShow));
