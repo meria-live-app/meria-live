@@ -348,7 +348,7 @@ $("#like-100").onclick = async () => { const r = await api("like", { n: 100 }); 
   setInterval(pollSetup, 3000);
   setInterval(pollRemote, 4000);
   setInterval(pollLog, 1000);
-  setInterval(pollStatus, 2000);
+  setInterval(pollStatus, 1000);   // ライブ待ちの「あと○秒」を1秒ずつ出す
 })();
 
 // ギフト表（オーバーレイ）の URL
