@@ -42,6 +42,10 @@ button.big.stop { background:var(--bad); color:#fff; }
 .pick .seen { position:absolute; top:4px; left:6px; font-size:10px; color:var(--warn); }
 .pick .secret { display:inline-block; margin-top:3px; font-size:10px; color:#e7b8ff; background:#3a2348; border-radius:8px; padding:0 6px; }
 .unpin { background:none; border:0; color:var(--dim); cursor:pointer; padding:0 4px; }
+.swap { background:none; border:1px solid var(--dim); color:var(--dim); border-radius:10px; cursor:pointer; font-size:11px; padding:1px 8px; margin-left:8px; }
+.swap:hover { color:#ffd27a; border-color:#ffd27a; }
+.swap-bar { display:flex; align-items:center; gap:12px; background:#3a2f15; color:#ffd27a; border-radius:8px; padding:8px 12px; margin-bottom:8px; font-weight:bold; }
+.swap-bar button { margin-left:auto; }
 .unpin:hover { color:var(--bad); }
 #log { list-style:none; margin:0; padding:0; max-height:calc(100vh - 290px); overflow:auto; font-size:13px; }
 #log li { padding:3px 4px; border-bottom:1px solid #262a31; }

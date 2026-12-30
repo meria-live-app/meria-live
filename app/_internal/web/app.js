@@ -214,7 +214,8 @@ function renderMap() {
     tb.append(h("tr", {},
       h("td", { class: "icon" }, g.icon ? h("img", { src: g.icon, alt: "", referrerpolicy: "no-referrer", loading: "lazy" }) : ""),
       h("td", {}, g.label || g.name, g.en && g.en !== g.name ? h("span", { class: "gid" }, g.en) : "", g.id ? h("span", { class: "gid" }, "#" + g.id) : "",
-        g.pinned && !fx.length ? h("button", { class: "unpin", title: "表から外す", onclick: () => pinGift(g, false) }, "×") : ""),
+        g.pinned && !fx.length ? h("button", { class: "unpin", title: "表から外す", onclick: () => pinGift(g, false) }, "×") : "",
+        !g.fixed && fx.length ? h("button", { class: "swap", title: "付いている演出を、そのまま別のギフトに移す", onclick: () => startSwap(g) }, "⇄ ギフトを変える") : ""),
       h("td", { class: "dia" }, g.diamonds == null ? "" : String(g.diamonds)),
       h("td", {}, fx.map(x => h("span", { class: "chip" + (x === SLOT || x === SLOT_RESCUE ? " slot" : "") }, title(x),
         h("button", { title: "外す", onclick: () => removeFx(g, x) }, "×"))), sel)));
@@ -229,6 +230,37 @@ $("#gift-add").onclick = async () => {
   if (g && g.id) state.gifts = await api("gifts", { pin: g.id, on: true });
   $("#gift-add-name").value = ""; renderMap(); renderPicker();
 };
+
+// ---------- ギフトを入れ替える（付いている演出を、そのまま別のギフトに移す） ----------
+function startSwap(g) {
+  state.swapFrom = g;
+  $("#swap-text").textContent = `「${g.name}」の演出（${fxOf(g).map(title).join("・")}）を移すギフトを、下から選んでください`;
+  $("#swap-bar").hidden = false;
+  $("#picker").hidden = false; renderPicker(); $("#pick-search").focus();
+  window.scrollTo({ top: 0, behavior: "smooth" });   // 一覧は表の上にある。上の帯（入れ替え中の案内）まで見えるように
+  if (!state.gifts.some(x => x.official)) refreshOfficial(false);
+}
+function endSwap() { state.swapFrom = null; $("#swap-bar").hidden = true; renderPicker(); }
+async function doSwap(to) {
+  const from = state.swapFrom;
+  if (!from || (to.id && String(to.id) === String(from.id))) { endSwap(); return; }
+  const names = [lc(from.name), String(from.id || ""), lc(from.en || "")].filter(Boolean);
+  const fx = fxOf(from).filter(x => x !== SLOT);
+  const slot = state.mapping.slot_gifts.some(s => names.includes(lc(s)));
+  // 前のギフトから外す
+  for (const k of Object.keys(state.mapping.effects)) if (names.includes(lc(k))) delete state.mapping.effects[k];
+  state.mapping.slot_gifts = state.mapping.slot_gifts.filter(s => !names.includes(lc(s)));
+  // 新しいギフトに付ける（もともと付いていた演出とは合わせる）
+  if (fx.length) { const k = keyFor(to); state.mapping.effects[k] = [...new Set((state.mapping.effects[k] || []).concat(fx))]; }
+  if (slot && !fxOf(to).includes(SLOT)) state.mapping.slot_gifts.push(to.id ? String(to.id) : to.name);
+  endSwap(); $("#picker").hidden = true;
+  await saveMap();
+  if (to.id) state.gifts = await api("gifts", { pin: to.id, on: true });
+  if (from.id && from.pinned) state.gifts = await api("gifts", { pin: from.id, on: false });
+  renderMap();
+  flash($("#map-saved"), `「${from.name}」→「${to.name}」に入れ替えました`);
+}
+$("#swap-cancel").onclick = endSwap;
 
 // ---------- ギフトを一覧から選ぶ ----------
 async function pinGift(g, on) {
@@ -250,8 +282,9 @@ function renderPicker() {
   if (!list.length) { grid.append(h("p", { class: "hint" }, state.gifts.length ? "見つかりません。" : "まだ一覧がありません。「公式から最新の一覧を取得」を押してください。")); return; }
   for (const g of list.slice(0, 600)) {
     const on = g.pinned || isMapped(g, keys);
-    grid.append(h("div", { class: "pick" + (on ? " on" : ""), title: on ? "表から外す（演出が付いていないときだけ）" : "表に足す",
-        onclick: () => { if (!on) pinGift(g, true); else if (!fxOf(g).length) pinGift(g, false); } },
+    const swapping = !!state.swapFrom;
+    grid.append(h("div", { class: "pick" + (on ? " on" : ""), title: swapping ? "このギフトに入れ替える" : on ? "表から外す（演出が付いていないときだけ）" : "表に足す",
+        onclick: () => { if (swapping) doSwap(g); else if (!on) pinGift(g, true); else if (!fxOf(g).length) pinGift(g, false); } },
       on ? h("span", { class: "mark" }, "✓ 追加済み") : "",
       g.official && g.name === g.en ? "" : h("span", { class: "seen" }, "届いた"),
       g.icon ? h("img", { src: g.icon, alt: "", referrerpolicy: "no-referrer", loading: "lazy" }) : h("div", { class: "noimg" }),
@@ -276,7 +309,7 @@ $("#pick-open").onclick = () => {
   $("#picker").hidden = false; renderPicker(); $("#pick-search").focus();
   if (!state.gifts.some(g => g.official)) refreshOfficial(false);
 };
-$("#pick-close").onclick = () => { $("#picker").hidden = true; };
+$("#pick-close").onclick = () => { $("#picker").hidden = true; if (state.swapFrom) endSwap(); };
 $("#pick-search").oninput = renderPicker;
 $("#pick-sort").onchange = renderPicker;
 $("#pick-kind").onchange = renderPicker;
